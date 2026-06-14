@@ -3,14 +3,15 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.android)
+    id("com.google.gms.google-services")
 }
 
 android {
-    namespace = "com.example.a212577_aliya_nazatul_lab5"
+    namespace = "com.example.a212577_aliya_nazatul_project2"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.a212577_aliya_nazatul_lab5"
+        applicationId = "com.example.a212577_aliya_nazatul_project2"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
@@ -53,7 +54,8 @@ dependencies {
     implementation(libs.androidx.camera.core)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.compose.animation.core)
-    
+    implementation(libs.androidx.compose.foundation)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -73,4 +75,12 @@ dependencies {
     implementation("androidx.room:room-runtime:$roomVersion")
     ksp("androidx.room:room-compiler:$roomVersion")
     implementation("androidx.room:room-ktx:$roomVersion")
+
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
+    // Firebase
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.firestore)
 }
